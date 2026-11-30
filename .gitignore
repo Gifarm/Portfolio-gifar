@@ -9,34 +9,64 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+/.pnpm-store/
 
 # testing
-/coverage
+/coverage/
+/test-results/
+/playwright-report/
+/blob-report/
+/.nyc_output/
 
 # next.js
 /.next/
 /out/
+/.turbo/
+/.swc/
 
 # production
-/build
+/build/
+/dist/
 
 # misc
 .DS_Store
+Thumbs.db
+Desktop.ini
+._*
 *.pem
 
-# debug
+# editors
+/.idea/
+/.vscode/
+/.history/
+*.swp
+*.swo
+*~
+*.iml
+
+# logs & caches
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 .pnpm-debug.log*
+.eslintcache
+.stylelintcache
+.cache
 
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
 
 # vercel
-.vercel
+/.vercel/
 
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# temporary / merge leftovers
+*.bak
+*.orig
+*.rej
