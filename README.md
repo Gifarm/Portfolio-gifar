@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Muhammad Gifar — Portfolio
 
-## Getting Started
+A sketchbook-inspired portfolio for **Muhammad Gifar**, frontend developer and UI/UX designer from Banjar, West Java. Built with the Next.js App Router, Tailwind CSS v4, and Framer Motion — light, warm, and deliberately hand-drawn.
 
-First, run the development server:
+![Portfolio preview](app/opengraph-image.png)
+
+## Highlights
+
+- **Bilingual (EN / ID)** — every section, project, and case study is translated, persisted in `localStorage`.
+- **Case studies** — six project pages at `/work/[slug]`, statically generated from `lib/projects.ts`.
+- **Command palette** — `⌘K` / `Ctrl+K` to jump to sections, projects, socials, or copy the email.
+- **Live GitHub activity** — contribution calendar pulled from the GitHub API with crayon-toned levels.
+- **Accessible by default** — skip link, focus-visible rings, reduced-motion support, keyboard-navigable palette, semantic landmarks.
+- **SEO ready** — metadata templates, canonical URLs, Open Graph / Twitter images, JSON-LD, sitemap, robots.
+
+## Stack
+
+| Layer | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Turbopack) |
+| UI | React 19, Tailwind CSS v4, Framer Motion |
+| Icons | Lucide, React Icons |
+| Content | TypeScript data files |
+| Tooling | pnpm, ESLint, TypeScript |
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> If pnpm asks about ignored build scripts for `unrs-resolver`, approve just that package with `pnpm approve-builds unrs-resolver`. It is only used by ESLint's import resolver; the app builds fine without it.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+```bash
+pnpm dev      # start the dev server
+pnpm build    # production build
+pnpm start    # serve the production build
+pnpm lint     # run ESLint
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `lib/site.ts` — name, role, email, location, GitHub username, social links, section IDs.
+- `lib/projects.ts` — project data: titles, descriptions, problem/approach/highlights in Indonesian and English (`en`).
+- `lib/i18n.ts` — all interface copy for English (`en`) and Indonesian (`id`).
+- `app/globals.css` — design tokens (paper, ink, crayon accents), sketch components, marquee, reduced motion.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+Set the public URL before deploying so canonical links, the sitemap, and social images resolve correctly:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cp .env.example .env.local
+# NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Then deploy to Vercel or any Node host. All pages are statically generated; only the GitHub calendar fetches at runtime.
+
+## Structure
+
+```text
+app/
+  work/[slug]/page.tsx   case study route (SSG)
+  layout.tsx             fonts, metadata, JSON-LD, chrome
+  page.tsx               home sections
+components/
+  sections/              hero, marquee, about, skills, work, activity, contact, footer
+  command-palette.tsx    ⌘K palette
+  language-provider.tsx  EN/ID context backed by useSyncExternalStore
+lib/                     site config, projects, dictionaries
+public/                  WebP project shots, portrait, doodle backgrounds
+```

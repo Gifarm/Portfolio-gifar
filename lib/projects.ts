@@ -1,3 +1,10 @@
+export interface ProjectCopy {
+  description: string;
+  problem: string;
+  solution: string;
+  highlights: string[];
+}
+
 export interface Project {
   id: number;
   slug: string;
@@ -5,13 +12,16 @@ export interface Project {
   category: string;
   year: string;
   img: string;
+  alt: string;
+  accent: string;
   role: string;
   description: string;
   problem: string;
   solution: string;
-  stack: string[]; // keys matching TECH_ICONS in components/tech-icons.tsx
+  stack: string[];
   highlights: string[];
   liveUrl?: string;
+  en: ProjectCopy;
 }
 
 export const projects: Project[] = [
@@ -21,7 +31,9 @@ export const projects: Project[] = [
     title: "Website Piradio",
     category: "NextJS with Figma",
     year: "2026",
-    img: "/piradio.png",
+    img: "/piradio.webp",
+    alt: "Piradio streaming website shown on a laptop and phone",
+    accent: "#2E7EC2",
     role: "Frontend Developer & UI Designer",
     description:
       "Platform radio streaming digital dengan desain yang difokuskan pada kenyamanan mendengarkan dan navigasi konten siaran yang cepat.",
@@ -35,6 +47,19 @@ export const projects: Project[] = [
       "Navigasi antar siaran tanpa reload berkat Next.js App Router",
       "Skor performa mobile yang stabil di atas 90 pada Lighthouse",
     ],
+    en: {
+      description:
+        "A digital radio streaming platform designed around comfortable listening and fast show navigation.",
+      problem:
+        "Piradio needed a modern digital face to replace an old interface that felt stiff and clumsy on mobile.",
+      solution:
+        "The UI started in Figma with a mobile-first approach, then was built in Next.js so moving between pages feels instant without reloads.",
+      highlights: [
+        "Designed from scratch in Figma before development began",
+        "No-reload show navigation thanks to the Next.js App Router",
+        "Stable mobile Lighthouse performance score above 90",
+      ],
+    },
   },
   {
     id: 2,
@@ -42,7 +67,9 @@ export const projects: Project[] = [
     title: "Ecommerce QRCode Based",
     category: "Mobile First With Laravel",
     year: "2025",
-    img: "/prjct-toko.png",
+    img: "/prjct-toko.webp",
+    alt: "QR-code based shop checkout interface",
+    accent: "#EF7A22",
     role: "Fullstack Developer",
     description:
       "Sistem belanja berbasis QR code untuk toko fisik, memudahkan pelanggan memindai produk dan langsung menyelesaikan pembayaran dari ponsel.",
@@ -56,6 +83,19 @@ export const projects: Project[] = [
       "Alur checkout dirancang selesai dalam kurang dari 3 langkah",
       "Dashboard admin untuk kelola stok dan riwayat transaksi",
     ],
+    en: {
+      description:
+        "A QR-code shopping system for physical stores, letting customers scan a product and finish checkout from their phone.",
+      problem:
+        "Store owners needed a way for customers to shop independently without queueing at the register during busy hours.",
+      solution:
+        "Built with Laravel as the backend and a mobile-first interface; every shelf has a unique QR that opens the catalogue and cart instantly.",
+      highlights: [
+        "Each product has a unique QR linked to a real-time catalogue",
+        "Checkout flow designed to finish in fewer than three steps",
+        "Admin dashboard for managing stock and transaction history",
+      ],
+    },
   },
   {
     id: 3,
@@ -63,7 +103,9 @@ export const projects: Project[] = [
     title: "DOSPEM Web",
     category: "Laravel",
     year: "2026",
-    img: "/lpkia.png",
+    img: "/lpkia.webp",
+    alt: "DOSPEM academic supervision dashboard",
+    accent: "#A9C22F",
     role: "Backend & Frontend Developer",
     description:
       "Sistem manajemen bimbingan dosen pembimbing (DOSPEM) untuk kampus, mempermudah pelacakan progres mahasiswa dan jadwal konsultasi.",
@@ -77,6 +119,19 @@ export const projects: Project[] = [
       "Role terpisah untuk dosen, mahasiswa, dan admin akademik",
       "Notifikasi status revisi mempercepat komunikasi kedua pihak",
     ],
+    en: {
+      description:
+        "A supervision management system for universities, making student progress and consultation schedules easier to track.",
+      problem:
+        "Thesis supervision was recorded by hand, so lecturers and students struggled to follow progress and meeting schedules.",
+      solution:
+        "Laravel powers a central system with supervision logs, revision status, and schedule notifications for both lecturers and students.",
+      highlights: [
+        "Supervision logs are stored automatically and can be reviewed anytime",
+        "Separate roles for lecturers, students, and academic admins",
+        "Revision notifications speed up communication on both sides",
+      ],
+    },
   },
   {
     id: 4,
@@ -84,7 +139,9 @@ export const projects: Project[] = [
     title: "Forum OSIS Banjar Idaman",
     category: "NextJS with TypeScript",
     year: "2026",
-    img: "/prjct6.png",
+    img: "/prjct6.webp",
+    alt: "Forum OSIS community discussion interface",
+    accent: "#E2554A",
     role: "Frontend Developer",
     description:
       "Forum digital untuk komunikasi antar pengurus OSIS se-Kota Banjar, tempat berbagi program kerja dan dokumentasi kegiatan.",
@@ -98,6 +155,19 @@ export const projects: Project[] = [
       "Type-safe end-to-end berkat TypeScript di seluruh komponen",
       "Tampilan ringan agar tetap cepat diakses lewat data mobile",
     ],
+    en: {
+      description:
+        "A digital forum for student council members across Banjar, a shared space for work programmes and activity documentation.",
+      problem:
+        "Coordination was scattered across separate chat groups, so programme information easily sank out of sight.",
+      solution:
+        "The forum is built with Next.js and TypeScript to keep thread and comment data consistent, with categories per school and programme.",
+      highlights: [
+        "Threads organised per school make discussions easy to follow",
+        "End-to-end type safety thanks to TypeScript across components",
+        "Lightweight layout that stays fast on mobile data",
+      ],
+    },
   },
   {
     id: 5,
@@ -105,7 +175,9 @@ export const projects: Project[] = [
     title: "Ecommerce Mobile First",
     category: "Laravel",
     year: "2025",
-    img: "/prjct.png",
+    img: "/prjct.webp",
+    alt: "Mobile-first ecommerce product catalogue",
+    accent: "#F3B61F",
     role: "Fullstack Developer",
     description:
       "Toko online dengan tampilan yang dirancang khusus untuk pengalaman belanja lewat ponsel, dari katalog hingga pembayaran.",
@@ -119,6 +191,19 @@ export const projects: Project[] = [
       "Filter kategori sticky agar pencarian lebih cepat",
       "Waktu muat halaman katalog ditekan lewat lazy-loading gambar",
     ],
+    en: {
+      description:
+        "An online store designed specifically for shopping on a phone, from catalogue to payment.",
+      problem:
+        "Most visitors shopped on their phones, but the old interface still mimicked a desktop layout that made scrolling feel heavy.",
+      solution:
+        "The whole flow — product grid, filters, and checkout — was redesigned mobile-first on top of Laravel.",
+      highlights: [
+        "Product grid optimised for one-handed thumb scrolling",
+        "Sticky category filters make browsing faster",
+        "Catalogue load time reduced with lazy-loaded images",
+      ],
+    },
   },
   {
     id: 6,
@@ -126,7 +211,9 @@ export const projects: Project[] = [
     title: "Saas Mini",
     category: "Next With Laravel API",
     year: "2025",
-    img: "/saas.png",
+    img: "/saas.webp",
+    alt: "Saas Mini dashboard interface",
+    accent: "#6A5ACD",
     role: "Fullstack Developer",
     description:
       "Aplikasi SaaS skala kecil dengan frontend Next.js yang mengonsumsi API dari Laravel, cocok untuk tim kecil yang butuh dashboard ringan.",
@@ -140,9 +227,33 @@ export const projects: Project[] = [
       "Autentikasi berbasis token antara Next.js dan Laravel API",
       "Dashboard ringan dengan pola loading skeleton di tiap widget",
     ],
+    en: {
+      description:
+        "A small SaaS application with a Next.js frontend consuming a Laravel API, built for small teams that need a light dashboard.",
+      problem:
+        "The team needed an internal dashboard that could be built quickly but still grow into a multi-tenant product later.",
+      solution:
+        "Next.js acts as the frontend layer talking to a Laravel REST API, kept separate so both sides can evolve independently.",
+      highlights: [
+        "Separate frontend and backend make future scaling easier",
+        "Token-based authentication between Next.js and the Laravel API",
+        "Light dashboard with loading skeletons on every widget",
+      ],
+    },
   },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
+}
+
+export function getNextProject(slug: string): Project {
+  const index = projects.findIndex((p) => p.slug === slug);
+  return projects[(index + 1) % projects.length];
+}
+
+export function getProjectYears(): string[] {
+  return Array.from(new Set(projects.map((p) => p.year))).sort((a, b) =>
+    b.localeCompare(a),
+  );
 }

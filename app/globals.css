@@ -1,59 +1,237 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+@theme {
+  /* Paper & ink */
+  --color-paper: #f6f0e4;
+  --color-paper-2: #fffdf7;
+  --color-paper-deep: #ece3d3;
+  --color-ink: #1a181c;
+  --color-ink-soft: #56505a;
+  --color-ink-faint: #6d6672;
+
+  /* Crayon accents (sampled from the doodle artwork) */
+  --color-crayon-red: #e2554a;
+  --color-crayon-orange: #ef7a22;
+  --color-crayon-yellow: #f3b61f;
+  --color-crayon-green: #a9c22f;
+  --color-crayon-blue: #2e7ec2;
+  --color-crayon-blue-ink: #1d5e96;
+
+  /* Type */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-hand: var(--font-caveat), "Segoe Print", "Comic Sans MS", cursive;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Sketch geometry */
+  --radius-sketch: 1.75rem;
+  --radius-blob: 2.25rem;
+  --shadow-sketch-sm: 3px 3px 0 0 #1a181c;
+  --shadow-sketch: 6px 6px 0 0 #1a181c;
+  --shadow-sketch-lg: 10px 10px 0 0 #1a181c;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-crayon-yellow);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-crayon-blue);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-ink) 30%, transparent)
+      transparent;
+  }
 }
 
-::selection {
-  background: rgba(99, 102, 241, 0.3);
-  color: #e0e7ff;
-}
+@layer components {
+  .sketch-card {
+    background-color: var(--color-paper-2);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--radius-sketch);
+    box-shadow: var(--shadow-sketch);
+  }
 
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
+  .sketch-card-sm {
+    background-color: var(--color-paper-2);
+    border: 2px solid var(--color-ink);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-sketch-sm);
+  }
 
-.scrollbar-hide {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
+  .sketch-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 9999px;
+    padding: 0.85rem 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+    cursor: pointer;
+  }
 
-.react-activity-calendar__tooltip {
-  background-color: rgba(15, 23, 42, 0.95) !important;
-  color: #e2e8f0 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 0.5rem !important;
-  padding: 0.5rem 0.75rem !important;
-  font-size: 13px !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5) !important;
-}
+  .sketch-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--color-ink);
+  }
 
-.react-activity-calendar__tooltip-arrow {
-  fill: rgba(15, 23, 42, 0.95) !important;
+  .sketch-button:active {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 0 var(--color-ink);
+  }
+
+  .sketch-button-ink {
+    background-color: var(--color-ink);
+    color: var(--color-paper-2);
+  }
+
+  .sketch-button-paper {
+    background-color: var(--color-paper-2);
+    color: var(--color-ink);
+  }
+
+  .sketch-button-yellow {
+    background-color: var(--color-crayon-yellow);
+    color: var(--color-ink);
+  }
+
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 9999px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .tape {
+    position: absolute;
+    width: 5.5rem;
+    height: 1.55rem;
+    background-color: color-mix(
+      in srgb,
+      var(--color-crayon-yellow) 72%,
+      transparent
+    );
+    border: 1px solid
+      color-mix(in srgb, var(--color-crayon-yellow) 60%, var(--color-ink));
+    box-shadow: 0 1px 2px rgb(26 24 28 / 0.12);
+    pointer-events: none;
+  }
+
+  .paper-dots {
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--color-ink) 13%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .marquee-mask {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 6%,
+      black 94%,
+      transparent
+    );
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 34s linear infinite;
+  }
+
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: -6rem;
+    left: 1rem;
+    z-index: 100;
+    background-color: var(--color-ink);
+    color: var(--color-paper-2);
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    transition: top 160ms ease;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
 }
 
 @keyframes marquee-scroll {
   from {
     transform: translateX(0);
   }
-
   to {
     transform: translateX(-50%);
   }
 }
 
-.marquee-track {
-  animation: marquee-scroll 28s linear infinite;
+/* Keep the GitHub calendar inside the paper palette */
+.react-activity-calendar {
+  color: var(--color-ink-soft);
+  font-family: var(--font-sans);
 }
 
-.marquee-track:hover {
-  animation-play-state: paused;
+.react-activity-calendar text {
+  fill: currentColor;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,5 +241,13 @@ body {
 
   .marquee-track {
     animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
