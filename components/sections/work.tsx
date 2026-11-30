@@ -8,7 +8,6 @@ import { useLanguage } from "@/components/language-provider";
 import { Reveal } from "@/components/reveal";
 import { SectionLabel } from "@/components/section-label";
 import { SOCIAL_ICONS, TechIcon, techLabel } from "@/components/tech-icon";
-import { Star } from "@/components/doodles";
 import { getProjectYears, projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -23,15 +22,18 @@ export default function Work() {
     [filter],
   );
 
-  const filters = [{ key: "all", label: t.work.all }, ...years.map((year) => ({ key: year, label: year }))];
+  const filters = [
+    { key: "all", label: t.work.all },
+    ...years.map((year) => ({ key: year, label: year })),
+  ];
 
   return (
-    <section id="work" className="relative py-24 sm:py-32">
+    <section id="work" className="border-y border-line bg-paper-2 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <Reveal className="max-w-2xl">
             <SectionLabel>{t.work.kicker}</SectionLabel>
-            <h2 className="mt-4 font-display text-4xl font-black leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">
+            <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-4xl lg:text-[2.9rem]">
               {t.work.title}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
@@ -51,10 +53,10 @@ export default function Work() {
                   type="button"
                   onClick={() => setFilter(item.key)}
                   aria-pressed={filter === item.key}
-                  className={`rounded-full border-2 border-ink px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-widest transition-colors ${
+                  className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     filter === item.key
-                      ? "bg-ink text-paper-2"
-                      : "bg-paper-2 text-ink hover:bg-paper-deep"
+                      ? "border-brand bg-brand text-white shadow-sm"
+                      : "border-line bg-white text-ink-soft hover:border-brand/30 hover:text-brand"
                   }`}
                 >
                   {item.label}
@@ -65,7 +67,7 @@ export default function Work() {
         </div>
 
         {visible.length === 0 ? (
-          <p className="mt-12 font-hand text-2xl text-ink-soft">{t.work.noProjects}</p>
+          <p className="mt-12 text-sm text-ink-faint">{t.work.noProjects}</p>
         ) : (
           <div className="mt-12 grid gap-5 md:grid-cols-2">
             {visible.map((project, index) => {
@@ -82,10 +84,10 @@ export default function Work() {
                   <article className="group h-full">
                     <Link
                       href={`/work/${project.slug}`}
-                      className="sketch-card block h-full overflow-hidden transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-0.35deg]"
+                      className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand/25 hover:shadow-float"
                     >
                       <div
-                        className={`relative overflow-hidden border-b-2 border-ink ${
+                        className={`relative overflow-hidden ${
                           wide ? "aspect-[16/8]" : "aspect-[16/10]"
                         }`}
                       >
@@ -98,52 +100,41 @@ export default function Work() {
                               ? "(min-width: 768px) 1100px, 100vw"
                               : "(min-width: 768px) 540px, 100vw"
                           }
-                          className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent" />
-                        <span
-                          className="sticker absolute left-4 top-4 bg-paper-2"
-                          style={{ borderColor: "#1a181c" }}
-                        >
+                        <div
+                          aria-hidden="true"
+                          className="absolute inset-0 bg-linear-to-t from-ink/35 via-transparent to-transparent opacity-80"
+                        />
+                        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur">
                           {project.year}
                         </span>
                         {featured && (
-                          <span className="sticker absolute right-4 top-4 bg-crayon-yellow">
+                          <span className="absolute right-4 top-4 rounded-full bg-sun px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-ink">
                             {t.work.featured}
                           </span>
                         )}
                       </div>
 
-                      <div className="p-5 sm:p-6">
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-ink-faint">
-                              {project.category}
-                            </p>
-                            <h3 className="mt-1 font-display text-2xl font-extrabold tracking-tight text-ink transition-colors group-hover:text-crayon-blue-ink">
-                              {project.title}
-                            </h3>
-                          </div>
-                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-ink bg-paper-2 text-ink transition-transform duration-300 group-hover:rotate-45 group-hover:bg-crayon-yellow">
-                            <ArrowUpRight size={17} aria-hidden="true" />
-                          </span>
-                        </div>
-
-                        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft line-clamp-3">
+                      <div className="flex flex-1 flex-col p-5 sm:p-6">
+                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-brand">
+                          {project.category}
+                        </p>
+                        <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-ink transition-colors group-hover:text-brand">
+                          {project.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-ink-soft line-clamp-3">
                           {project.description}
                         </p>
 
-                        <div className="mt-4 flex flex-wrap items-center gap-2">
+                        <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
                           {project.stack.map((tech) => (
-                            <span
-                              key={tech}
-                              className="inline-flex items-center gap-1.5 rounded-full border border-ink/15 bg-paper px-2.5 py-1 text-[11px] font-bold text-ink"
-                            >
+                            <span key={tech} className="chip">
                               <TechIcon name={tech} size={13} />
                               {techLabel(tech)}
                             </span>
                           ))}
-                          <span className="ml-auto hidden items-center gap-1 text-xs font-extrabold text-ink sm:flex">
+                          <span className="ml-auto hidden items-center gap-1 text-xs font-semibold text-brand sm:flex">
                             {t.work.viewCase}
                             <ArrowRight size={14} aria-hidden="true" />
                           </span>
@@ -157,13 +148,12 @@ export default function Work() {
           </div>
         )}
 
-        <div className="mt-10 flex items-center justify-between gap-4">
-          <Star className="w-8 -rotate-12 text-crayon-red" aria-hidden="true" />
+        <div className="mt-10 flex justify-end border-t border-line pt-6">
           <a
             href={site.socials.find((social) => social.key === "github")?.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-extrabold text-ink underline decoration-crayon-yellow decoration-4 underline-offset-4 transition-colors hover:text-crayon-blue-ink"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-brand"
           >
             <GithubIcon size={16} aria-hidden="true" />
             {t.work.moreOnGithub}

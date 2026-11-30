@@ -221,9 +221,9 @@ export default function CommandPalette() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="palette-title"
-            className="sketch-card w-full max-w-xl overflow-hidden p-0"
-            initial={{ opacity: 0, y: -18, rotate: -0.4, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+            className="w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-white p-0 shadow-[0_40px_100px_-24px_rgba(11,27,43,0.45)]"
+            initial={{ opacity: 0, y: -18, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
@@ -232,7 +232,7 @@ export default function CommandPalette() {
               {t.palette.title}
             </h2>
 
-            <div className="flex items-center gap-3 border-b-2 border-ink px-4 py-3.5">
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
               <Search size={18} className="shrink-0 text-ink-soft" aria-hidden="true" />
               <input
                 ref={inputRef}
@@ -252,7 +252,7 @@ export default function CommandPalette() {
                 aria-autocomplete="list"
                 className="w-full bg-transparent text-base font-medium text-ink outline-none placeholder:text-ink-faint"
               />
-              <kbd className="hidden shrink-0 rounded-md border border-ink/30 px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink-soft sm:block">
+              <kbd className="hidden shrink-0 rounded-md border border-line bg-paper px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink-faint sm:block">
                 esc
               </kbd>
             </div>
@@ -273,7 +273,7 @@ export default function CommandPalette() {
                   if (groupItems.length === 0) return null;
                   return (
                     <div key={group} className="mb-1">
-                      <p className="px-3 pb-1 pt-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-ink-faint">
+                      <p className="px-3 pb-1 pt-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-faint">
                         {groupLabels[group]}
                       </p>
                       {groupItems.map((item) => {
@@ -291,15 +291,15 @@ export default function CommandPalette() {
                             onClick={() => run(item)}
                             className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
                               isSelected
-                                ? "bg-ink text-paper-2"
-                                : "text-ink hover:bg-paper-deep"
+                                ? "bg-brand text-white"
+                                : "text-ink hover:bg-paper"
                             }`}
                           >
                             <span
                               className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg border ${
                                 isSelected
-                                  ? "border-paper-2/40 bg-paper-2/10"
-                                  : "border-ink/20 bg-paper"
+                                  ? "border-white/30 bg-white/10"
+                                  : "border-line bg-paper"
                               }`}
                             >
                               {item.icon}
@@ -311,7 +311,7 @@ export default function CommandPalette() {
                               {item.hint && (
                                 <span
                                   className={`block truncate text-[11px] ${
-                                    isSelected ? "text-paper-2/70" : "text-ink-faint"
+                                    isSelected ? "text-white/70" : "text-ink-faint"
                                   }`}
                                 >
                                   {item.hint}
@@ -330,17 +330,17 @@ export default function CommandPalette() {
               )}
             </div>
 
-            <div className="flex items-center gap-4 border-t-2 border-ink px-4 py-2.5 text-[11px] text-ink-soft">
+            <div className="flex items-center gap-4 border-t border-line bg-paper px-4 py-2.5 text-[11px] text-ink-faint">
               <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-ink/25 px-1 py-0.5 font-mono text-[10px]">↑</kbd>
-                <kbd className="rounded border border-ink/25 px-1 py-0.5 font-mono text-[10px]">↓</kbd>
+                <kbd className="rounded border border-line bg-white px-1 py-0.5 font-mono text-[10px]">↑</kbd>
+                <kbd className="rounded border border-line bg-white px-1 py-0.5 font-mono text-[10px]">↓</kbd>
                 {t.palette.navigate}
               </span>
               <span className="flex items-center gap-1.5">
-                <kbd className="rounded border border-ink/25 px-1 py-0.5 font-mono text-[10px]">↵</kbd>
+                <kbd className="rounded border border-line bg-white px-1 py-0.5 font-mono text-[10px]">↵</kbd>
                 {t.palette.open}
               </span>
-              <span className="ml-auto font-hand text-base text-crayon-blue-ink">
+              <span className="ml-auto hidden text-[10px] font-medium sm:block">
                 {lang === "en" ? "jump anywhere" : "lompat ke mana saja"}
               </span>
             </div>

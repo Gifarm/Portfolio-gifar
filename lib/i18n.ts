@@ -21,7 +21,7 @@ const en = {
     headlineAccent: "warm, fast, and human",
     headlineEnd: ".",
     intro:
-      "Frontend developer and UI/UX designer based in Banjar, West Java. I turn rough ideas into thoughtful digital products with Next.js, Laravel, and a sketchbook full of curiosity.",
+      "Frontend developer and UI/UX designer based in Banjar, West Java. I turn rough ideas into thoughtful digital products with Next.js, Laravel, and a strong eye for detail.",
     ctaWork: "See my work",
     ctaContact: "Say hello",
     basedIn: "Banjar, West Java",
@@ -36,16 +36,6 @@ const en = {
     statFocus: "core disciplines",
     statFocusValue: "2",
   },
-  marquee: [
-    "Open for projects",
-    "Frontend",
-    "UI/UX",
-    "Next.js",
-    "Laravel",
-    "TypeScript",
-    "Figma",
-    "Banjar, ID",
-  ],
   about: {
     kicker: "01 — About",
     title: "A developer with a designer's eye.",
@@ -210,7 +200,7 @@ const id: Dictionary = {
     headlineAccent: "hangat, cepat, dan manusiawi",
     headlineEnd: ".",
     intro:
-      "Frontend developer dan desainer UI/UX yang berbasis di Banjar, Jawa Barat. Saya mengubah ide mentah menjadi produk digital yang rapi dengan Next.js, Laravel, dan buku sketsa penuh rasa penasaran.",
+      "Frontend developer dan desainer UI/UX yang berbasis di Banjar, Jawa Barat. Saya mengubah ide mentah menjadi produk digital yang rapi dengan Next.js, Laravel, dan perhatian pada detail.",
     ctaWork: "Lihat karya saya",
     ctaContact: "Sapa saya",
     basedIn: "Banjar, Jawa Barat",
@@ -225,16 +215,6 @@ const id: Dictionary = {
     statFocus: "bidang inti",
     statFocusValue: "2",
   },
-  marquee: [
-    "Terbuka untuk proyek",
-    "Frontend",
-    "UI/UX",
-    "Next.js",
-    "Laravel",
-    "TypeScript",
-    "Figma",
-    "Banjar, ID",
-  ],
   about: {
     kicker: "01 — Tentang",
     title: "Developer dengan mata seorang desainer.",

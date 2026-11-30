@@ -33,7 +33,7 @@ export const projects: Project[] = [
     year: "2026",
     img: "/piradio.webp",
     alt: "Piradio streaming website shown on a laptop and phone",
-    accent: "#2E7EC2",
+    accent: "#2563EB",
     role: "Frontend Developer & UI Designer",
     description:
       "Platform radio streaming digital dengan desain yang difokuskan pada kenyamanan mendengarkan dan navigasi konten siaran yang cepat.",
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     year: "2025",
     img: "/prjct-toko.webp",
     alt: "QR-code based shop checkout interface",
-    accent: "#EF7A22",
+    accent: "#38BDF8",
     role: "Fullstack Developer",
     description:
       "Sistem belanja berbasis QR code untuk toko fisik, memudahkan pelanggan memindai produk dan langsung menyelesaikan pembayaran dari ponsel.",
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     year: "2026",
     img: "/lpkia.webp",
     alt: "DOSPEM academic supervision dashboard",
-    accent: "#A9C22F",
+    accent: "#FACC15",
     role: "Backend & Frontend Developer",
     description:
       "Sistem manajemen bimbingan dosen pembimbing (DOSPEM) untuk kampus, mempermudah pelacakan progres mahasiswa dan jadwal konsultasi.",
@@ -141,7 +141,7 @@ export const projects: Project[] = [
     year: "2026",
     img: "/prjct6.webp",
     alt: "Forum OSIS community discussion interface",
-    accent: "#E2554A",
+    accent: "#1D4ED8",
     role: "Frontend Developer",
     description:
       "Forum digital untuk komunikasi antar pengurus OSIS se-Kota Banjar, tempat berbagi program kerja dan dokumentasi kegiatan.",
@@ -177,7 +177,7 @@ export const projects: Project[] = [
     year: "2025",
     img: "/prjct.webp",
     alt: "Mobile-first ecommerce product catalogue",
-    accent: "#F3B61F",
+    accent: "#EAB308",
     role: "Fullstack Developer",
     description:
       "Toko online dengan tampilan yang dirancang khusus untuk pengalaman belanja lewat ponsel, dari katalog hingga pembayaran.",
@@ -213,7 +213,7 @@ export const projects: Project[] = [
     year: "2025",
     img: "/saas.webp",
     alt: "Saas Mini dashboard interface",
-    accent: "#6A5ACD",
+    accent: "#0B1B2B",
     role: "Fullstack Developer",
     description:
       "Aplikasi SaaS skala kecil dengan frontend Next.js yang mengonsumsi API dari Laravel, cocok untuk tim kecil yang butuh dashboard ringan.",

@@ -25,7 +25,7 @@ export const TECH_ICONS: Record<
   string,
   { icon: IconType; label: string; color: string }
 > = {
-  nextjs: { icon: SiNextdotjs, label: "Next.js", color: "#1a181c" },
+  nextjs: { icon: SiNextdotjs, label: "Next.js", color: "#0B1B2B" },
   typescript: { icon: SiTypescript, label: "TypeScript", color: "#3178C6" },
   tailwind: { icon: SiTailwindcss, label: "Tailwind CSS", color: "#2E9BB5" },
   laravel: { icon: SiLaravel, label: "Laravel", color: "#FF2D20" },

@@ -67,24 +67,24 @@ export default function Navbar() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: scrollYProgress }}
-        className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-crayon-red"
+        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-linear-to-r from-brand via-brand-sky to-sun"
       />
       <header className="fixed inset-x-0 top-3 z-50 px-4">
         <nav
           aria-label="Primary"
-          className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 rounded-full border-2 border-ink bg-paper-2/95 px-2.5 py-2 shadow-sketch-sm backdrop-blur-md"
+          className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 rounded-full border border-line/80 bg-white/85 px-2 py-2 shadow-[0_12px_40px_-24px_rgba(11,27,43,0.4)] backdrop-blur-xl"
         >
           <Link
             href="/"
             className="flex shrink-0 items-center gap-2 rounded-full pl-1 pr-2 text-ink"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="grid h-9 w-9 -rotate-3 place-items-center rounded-full border-2 border-ink bg-crayon-yellow font-display text-lg font-black leading-none">
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-sm font-bold leading-none text-white">
               G
             </span>
-            <span className="hidden font-display text-sm font-extrabold tracking-tight sm:block">
+            <span className="block truncate text-sm font-semibold tracking-tight">
               Muhammad Gifar
-              <span className="text-crayon-red">.</span>
+              <span className="text-sun-deep">.</span>
             </span>
           </Link>
 
@@ -96,10 +96,10 @@ export default function Navbar() {
                   key={item.id}
                   href={pathname === "/" ? `#${item.id}` : `/#${item.id}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${
+                  className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-ink text-paper-2"
-                      : "text-ink hover:bg-paper-deep"
+                      ? "bg-brand-soft text-brand-deep"
+                      : "text-ink-soft hover:bg-paper-deep hover:text-ink"
                   }`}
                 >
                   {t.nav[item.key]}
@@ -110,7 +110,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-1.5">
             <div
-              className="hidden overflow-hidden rounded-full border-2 border-ink sm:flex"
+              className="hidden items-center rounded-full border border-line bg-paper p-0.5 sm:flex"
               role="group"
               aria-label={t.nav.language}
             >
@@ -120,10 +120,10 @@ export default function Navbar() {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={lang === code}
-                  className={`px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-widest transition-colors ${
+                  className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest transition-colors ${
                     lang === code
-                      ? "bg-ink text-paper-2"
-                      : "bg-paper-2 text-ink hover:bg-paper-deep"
+                      ? "bg-brand text-white"
+                      : "text-ink-faint hover:text-ink"
                   }`}
                 >
                   {code}
@@ -135,17 +135,14 @@ export default function Navbar() {
               type="button"
               onClick={openPalette}
               aria-label={t.nav.palette}
-              className="hidden items-center gap-1.5 rounded-full border-2 border-ink bg-paper-2 px-2.5 py-1.5 text-ink transition-colors hover:bg-paper-deep sm:flex"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:border-brand/30 hover:text-brand sm:flex"
             >
-              <Search size={14} aria-hidden="true" />
-              <span className="hidden items-center gap-0.5 font-mono text-[11px] font-bold lg:flex">
-                <Command size={11} aria-hidden="true" />K
-              </span>
+              <Search size={15} aria-hidden="true" />
             </button>
 
             <Link
               href={pathname === "/" ? "#contact" : "/#contact"}
-              className="hidden rounded-full border-2 border-ink bg-ink px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-paper-2 transition-transform hover:-translate-y-0.5 sm:block"
+              className="btn btn-primary hidden px-4 py-2 text-xs sm:inline-flex"
             >
               {t.nav.talk}
             </Link>
@@ -156,7 +153,7 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? t.nav.close : t.nav.menu}
-              className="grid h-9 w-9 place-items-center rounded-full border-2 border-ink bg-paper-2 text-ink md:hidden"
+              className="grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink md:hidden"
             >
               {menuOpen ? (
                 <X size={18} aria-hidden="true" />
@@ -171,7 +168,7 @@ export default function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            className="fixed inset-0 z-40 bg-ink/35 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-40 bg-ink/30 backdrop-blur-sm md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -179,25 +176,25 @@ export default function Navbar() {
           >
             <motion.div
               id="mobile-menu"
-              initial={{ opacity: 0, y: -16, rotate: -0.5 }}
-              animate={{ opacity: 1, y: 0, rotate: 0 }}
-              exit={{ opacity: 0, y: -16 }}
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.2 }}
-              className="sketch-card mx-4 mt-24 max-h-[calc(100dvh-7rem)] overflow-y-auto p-6"
+              className="mx-4 mt-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-float"
               onClick={(event) => event.stopPropagation()}
             >
-              <p className="mb-4 font-hand text-2xl text-crayon-blue-ink">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-faint">
                 {t.nav.menu}
               </p>
-              <ul className="space-y-1">
+              <ul className="mt-3 space-y-0.5">
                 {NAV_ITEMS.map((item, index) => (
                   <li key={item.id}>
                     <Link
                       href={`/#${item.id}`}
                       onClick={() => setMenuOpen(false)}
-                      className="flex items-baseline gap-3 rounded-xl px-2 py-2.5 font-display text-2xl font-extrabold tracking-tight text-ink hover:bg-paper-deep"
+                      className="flex items-baseline gap-3 rounded-xl px-2 py-2.5 text-xl font-semibold tracking-tight text-ink hover:bg-paper"
                     >
-                      <span className="font-mono text-xs text-ink-faint">
+                      <span className="font-mono text-[10px] text-brand">
                         0{index + 1}
                       </span>
                       {t.nav[item.key]}
@@ -206,11 +203,11 @@ export default function Navbar() {
                 ))}
               </ul>
 
-              <div className="mt-5 flex flex-wrap items-center gap-2 border-t-2 border-dashed border-ink/20 pt-5">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
                 <button
                   type="button"
                   onClick={toggle}
-                  className="sketch-button sketch-button-paper text-xs"
+                  className="btn btn-secondary px-4 py-2 text-xs"
                 >
                   {lang === "en" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}
                 </button>
@@ -220,24 +217,27 @@ export default function Navbar() {
                     setMenuOpen(false);
                     openPalette();
                   }}
-                  className="sketch-button sketch-button-ink text-xs"
+                  className="btn btn-primary px-4 py-2 text-xs"
                 >
                   <Search size={14} aria-hidden="true" /> {t.nav.palette}
                 </button>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
                 {site.socials.map((social) => (
                   <a
                     key={social.key}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="sticker bg-paper text-ink"
+                    className="chip"
                   >
                     {social.label}
                   </a>
                 ))}
+                <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-medium text-ink-faint">
+                  <Command size={11} aria-hidden="true" />K
+                </span>
               </div>
             </motion.div>
           </motion.div>

@@ -1,36 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paper & ink */
-  --color-paper: #f6f0e4;
-  --color-paper-2: #fffdf7;
-  --color-paper-deep: #ece3d3;
-  --color-ink: #1a181c;
-  --color-ink-soft: #56505a;
-  --color-ink-faint: #6d6672;
+  /* Canvas & ink */
+  --color-paper: #f8fafc;
+  --color-paper-2: #ffffff;
+  --color-paper-deep: #eef2f7;
+  --color-ink: #0b1b2b;
+  --color-ink-soft: #475569;
+  --color-ink-faint: #64748b;
+  --color-line: #e2e8f0;
 
-  /* Crayon accents (sampled from the doodle artwork) */
-  --color-crayon-red: #e2554a;
-  --color-crayon-orange: #ef7a22;
-  --color-crayon-yellow: #f3b61f;
-  --color-crayon-green: #a9c22f;
-  --color-crayon-blue: #2e7ec2;
-  --color-crayon-blue-ink: #1d5e96;
+  /* Blue — the anchor of the palette */
+  --color-brand: #2563eb;
+  --color-brand-deep: #1d4ed8;
+  --color-brand-soft: #dbeafe;
+  --color-brand-sky: #38bdf8;
+
+  /* Yellow — used sparingly for emphasis */
+  --color-sun: #facc15;
+  --color-sun-deep: #eab308;
+  --color-sun-soft: #fef9c3;
 
   /* Type */
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display:
-    var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, system-ui,
-    sans-serif;
-  --font-hand: var(--font-caveat), "Segoe Print", "Comic Sans MS", cursive;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-  /* Sketch geometry */
-  --radius-sketch: 1.75rem;
-  --radius-blob: 2.25rem;
-  --shadow-sketch-sm: 3px 3px 0 0 #1a181c;
-  --shadow-sketch: 6px 6px 0 0 #1a181c;
-  --shadow-sketch-lg: 10px 10px 0 0 #1a181c;
+  /* Geometry */
+  --shadow-card: 0 20px 45px -32px rgb(11 27 43 / 0.35);
+  --shadow-float: 0 32px 70px -40px rgb(11 27 43 / 0.45);
 }
 
 @layer base {
@@ -49,7 +46,7 @@
   }
 
   ::selection {
-    background: var(--color-crayon-yellow);
+    background: var(--color-sun);
     color: var(--color-ink);
   }
 
@@ -69,132 +66,125 @@
   }
 
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 3px solid var(--color-crayon-blue);
+    outline: 3px solid color-mix(in srgb, var(--color-brand) 65%, white);
     outline-offset: 3px;
     border-radius: 0.5rem;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--color-ink) 30%, transparent)
+    scrollbar-color: color-mix(in srgb, var(--color-ink) 22%, transparent)
       transparent;
   }
 }
 
 @layer components {
-  .sketch-card {
-    background-color: var(--color-paper-2);
-    border: 2px solid var(--color-ink);
-    border-radius: var(--radius-sketch);
-    box-shadow: var(--shadow-sketch);
-  }
-
-  .sketch-card-sm {
-    background-color: var(--color-paper-2);
-    border: 2px solid var(--color-ink);
-    border-radius: 1.25rem;
-    box-shadow: var(--shadow-sketch-sm);
-  }
-
-  .sketch-button {
+  .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.55rem;
-    border: 2px solid var(--color-ink);
+    gap: 0.5rem;
+    border: 1px solid transparent;
     border-radius: 9999px;
-    padding: 0.85rem 1.4rem;
-    font-weight: 700;
+    padding: 0.8rem 1.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
     line-height: 1;
-    transition:
-      transform 160ms ease,
-      box-shadow 160ms ease,
-      background-color 160ms ease;
-    box-shadow: 4px 4px 0 0 var(--color-ink);
+    white-space: nowrap;
     cursor: pointer;
+    transition:
+      transform 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      box-shadow 180ms ease;
   }
 
-  .sketch-button:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 0 var(--color-ink);
+  .btn:hover {
+    transform: translateY(-1px);
   }
 
-  .sketch-button:active {
-    transform: translate(1px, 1px);
-    box-shadow: 2px 2px 0 0 var(--color-ink);
+  .btn:active {
+    transform: translateY(0);
   }
 
-  .sketch-button-ink {
-    background-color: var(--color-ink);
-    color: var(--color-paper-2);
+  .btn-primary {
+    background-color: var(--color-brand);
+    color: #fff;
+    box-shadow: 0 12px 26px -14px rgb(37 99 235 / 0.7);
   }
 
-  .sketch-button-paper {
+  .btn-primary:hover {
+    background-color: var(--color-brand-deep);
+  }
+
+  .btn-secondary {
     background-color: var(--color-paper-2);
     color: var(--color-ink);
+    border-color: var(--color-line);
   }
 
-  .sketch-button-yellow {
-    background-color: var(--color-crayon-yellow);
-    color: var(--color-ink);
+  .btn-secondary:hover {
+    border-color: color-mix(in srgb, var(--color-brand) 35%, white);
+    background-color: #f8fbff;
   }
 
-  .sticker {
+  .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    border: 2px solid var(--color-ink);
+    border: 1px solid var(--color-line);
     border-radius: 9999px;
-    padding: 0.4rem 0.8rem;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    line-height: 1;
+    background-color: var(--color-paper);
+    padding: 0.34rem 0.68rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-ink-soft);
   }
 
-  .tape {
-    position: absolute;
-    width: 5.5rem;
-    height: 1.55rem;
-    background-color: color-mix(
-      in srgb,
-      var(--color-crayon-yellow) 72%,
-      transparent
+  .gradient-text {
+    background-image: linear-gradient(
+      100deg,
+      #1d4ed8 0%,
+      #3b82f6 48%,
+      #ca8a04 100%
     );
-    border: 1px solid
-      color-mix(in srgb, var(--color-crayon-yellow) 60%, var(--color-ink));
-    box-shadow: 0 1px 2px rgb(26 24 28 / 0.12);
-    pointer-events: none;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .paper-dots {
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--color-ink) 13%, transparent) 1px,
-      transparent 1px
+  .gradient-ink {
+    background-image: linear-gradient(
+      100deg,
+      #0b1b2b 0%,
+      #1d4ed8 58%,
+      #ca8a04 100%
     );
-    background-size: 22px 22px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .marquee-mask {
-    overflow: hidden;
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 6%,
-      black 94%,
-      transparent
+  .hero-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-brand) 7%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--color-brand) 7%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 64px 64px;
+    mask-image: radial-gradient(
+      ellipse 80% 62% at 50% 30%,
+      #000 30%,
+      transparent 78%
     );
-  }
-
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee-scroll 34s linear infinite;
-  }
-
-  .marquee-track:hover {
-    animation-play-state: paused;
   }
 
   .skip-link {
@@ -203,28 +193,27 @@
     left: 1rem;
     z-index: 100;
     background-color: var(--color-ink);
-    color: var(--color-paper-2);
+    color: #fff;
     padding: 0.75rem 1rem;
     border-radius: 0.75rem;
-    font-weight: 700;
+    font-weight: 600;
     transition: top 160ms ease;
   }
 
   .skip-link:focus {
     top: 1rem;
   }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-/* Keep the GitHub calendar inside the paper palette */
+/* Keep the GitHub calendar inside the blue palette */
 .react-activity-calendar {
   color: var(--color-ink-soft);
   font-family: var(--font-sans);
@@ -237,10 +226,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .marquee-track {
-    animation: none;
   }
 
   *,

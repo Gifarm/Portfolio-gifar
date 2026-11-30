@@ -9,12 +9,9 @@ export function SectionLabel({
 }) {
   return (
     <p
-      className={`inline-flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-ink-soft ${className}`}
+      className={`inline-flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-brand ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="inline-block h-2.5 w-2.5 -rotate-12 rounded-[2px] bg-crayon-red"
-      />
+      <span aria-hidden="true" className="h-px w-7 bg-sun" />
       {children}
     </p>
   );

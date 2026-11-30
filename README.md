@@ -1,6 +1,6 @@
 # Muhammad Gifar — Portfolio
 
-A sketchbook-inspired portfolio for **Muhammad Gifar**, frontend developer and UI/UX designer from Banjar, West Java. Built with the Next.js App Router, Tailwind CSS v4, and Framer Motion — light, warm, and deliberately hand-drawn.
+A clean, light-only portfolio for **Muhammad Gifar**, frontend developer and UI/UX designer from Banjar, West Java. Built with the Next.js App Router, Tailwind CSS v4, and Framer Motion — white canvas, blue structure, and a little yellow for emphasis.
 
 ![Portfolio preview](app/opengraph-image.png)
 
@@ -9,7 +9,7 @@ A sketchbook-inspired portfolio for **Muhammad Gifar**, frontend developer and U
 - **Bilingual (EN / ID)** — every section, project, and case study is translated, persisted in `localStorage`.
 - **Case studies** — six project pages at `/work/[slug]`, statically generated from `lib/projects.ts`.
 - **Command palette** — `⌘K` / `Ctrl+K` to jump to sections, projects, socials, or copy the email.
-- **Live GitHub activity** — contribution calendar pulled from the GitHub API with crayon-toned levels.
+- **Live GitHub activity** — contribution calendar pulled from the GitHub API with blue-toned levels.
 - **Accessible by default** — skip link, focus-visible rings, reduced-motion support, keyboard-navigable palette, semantic landmarks.
 - **SEO ready** — metadata templates, canonical URLs, Open Graph / Twitter images, JSON-LD, sitemap, robots.
 
@@ -48,7 +48,7 @@ pnpm lint     # run ESLint
 - `lib/site.ts` — name, role, email, location, GitHub username, social links, section IDs.
 - `lib/projects.ts` — project data: titles, descriptions, problem/approach/highlights in Indonesian and English (`en`).
 - `lib/i18n.ts` — all interface copy for English (`en`) and Indonesian (`id`).
-- `app/globals.css` — design tokens (paper, ink, crayon accents), sketch components, marquee, reduced motion.
+- `app/globals.css` — design tokens (paper, ink, blue, sun), buttons, cards, chips, reduced motion.
 
 ## Deployment
 
@@ -69,9 +69,9 @@ app/
   layout.tsx             fonts, metadata, JSON-LD, chrome
   page.tsx               home sections
 components/
-  sections/              hero, marquee, about, skills, work, activity, contact, footer
+  sections/              hero, about, skills, work, activity, contact, footer
   command-palette.tsx    ⌘K palette
   language-provider.tsx  EN/ID context backed by useSyncExternalStore
 lib/                     site config, projects, dictionaries
-public/                  WebP project shots, portrait, doodle backgrounds
+public/                  WebP project shots and portrait
 ```
