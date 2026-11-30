@@ -3,18 +3,30 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll } from "framer-motion";
-import { Command, Menu, Search, X } from "lucide-react";
+import { motion, useReducedMotion, useScroll } from "framer-motion";
+import {
+  Briefcase,
+  Code2,
+  Home,
+  Mail,
+  Search,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import { site, type SectionId } from "@/lib/site";
+import { type SectionId } from "@/lib/site";
 import type { Dictionary } from "@/lib/i18n";
 
-const NAV_ITEMS: { id: SectionId; key: keyof Dictionary["nav"] }[] = [
-  { id: "home", key: "home" },
-  { id: "about", key: "about" },
-  { id: "skills", key: "skills" },
-  { id: "work", key: "work" },
-  { id: "contact", key: "contact" },
+const NAV_ITEMS: {
+  id: SectionId;
+  key: keyof Dictionary["nav"];
+  icon: LucideIcon;
+}[] = [
+  { id: "home", key: "home", icon: Home },
+  { id: "about", key: "about", icon: User },
+  { id: "skills", key: "skills", icon: Code2 },
+  { id: "work", key: "work", icon: Briefcase },
+  { id: "contact", key: "contact", icon: Mail },
 ];
 
 function openPalette() {
@@ -25,8 +37,8 @@ export default function Navbar() {
   const { lang, setLang, toggle, t } = useLanguage();
   const pathname = usePathname();
   const [active, setActive] = useState<string>("home");
-  const [menuOpen, setMenuOpen] = useState(false);
   const { scrollYProgress } = useScroll();
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -48,19 +60,7 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = previous;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [menuOpen]);
+  const isOnWork = pathname.startsWith("/work");
 
   return (
     <>
@@ -69,180 +69,103 @@ export default function Navbar() {
         style={{ scaleX: scrollYProgress }}
         className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-linear-to-r from-brand via-brand-sky to-sun"
       />
-      <header className="fixed inset-x-0 top-3 z-50 px-4">
-        <nav
+
+      <header className="fixed inset-x-0 top-5 z-50 flex justify-center px-4">
+        <motion.nav
           aria-label="Primary"
-          className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 rounded-full border border-line/80 bg-white/85 px-2 py-2 shadow-[0_12px_40px_-24px_rgba(11,27,43,0.4)] backdrop-blur-xl"
+          initial={reduce ? false : { y: -10 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="flex w-fit items-center gap-0.5 rounded-2xl border border-line/80 bg-white/85 p-1.5 shadow-[0_18px_45px_-28px_rgba(11,27,43,0.5)] backdrop-blur-xl"
         >
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-2 rounded-full pl-1 pr-2 text-ink"
-            onClick={() => setMenuOpen(false)}
-          >
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-sm font-bold leading-none text-white">
-              G
-            </span>
-            <span className="block truncate text-sm font-semibold tracking-tight">
-              Muhammad Gifar
-              <span className="text-sun-deep">.</span>
-            </span>
-          </Link>
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const isActive =
+              item.id === "work"
+                ? isOnWork || (pathname === "/" && active === "work")
+                : pathname === "/" && active === item.id;
+            const label = t.nav[item.key];
 
-          <div className="hidden items-center gap-0.5 md:flex">
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === "/" && active === item.id;
-              return (
-                <Link
-                  key={item.id}
-                  href={pathname === "/" ? `#${item.id}` : `/#${item.id}`}
-                  aria-current={isActive ? "true" : undefined}
-                  className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-brand-soft text-brand-deep"
-                      : "text-ink-soft hover:bg-paper-deep hover:text-ink"
-                  }`}
-                >
-                  {t.nav[item.key]}
-                </Link>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <div
-              className="hidden items-center rounded-full border border-line bg-paper p-0.5 sm:flex"
-              role="group"
-              aria-label={t.nav.language}
-            >
-              {(["en", "id"] as const).map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => setLang(code)}
-                  aria-pressed={lang === code}
-                  className={`rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest transition-colors ${
-                    lang === code
-                      ? "bg-brand text-white"
-                      : "text-ink-faint hover:text-ink"
-                  }`}
-                >
-                  {code}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={openPalette}
-              aria-label={t.nav.palette}
-              className="hidden h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink-soft transition-colors hover:border-brand/30 hover:text-brand sm:flex"
-            >
-              <Search size={15} aria-hidden="true" />
-            </button>
-
-            <Link
-              href={pathname === "/" ? "#contact" : "/#contact"}
-              className="btn btn-primary hidden px-4 py-2 text-xs sm:inline-flex"
-            >
-              {t.nav.talk}
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-menu"
-              aria-label={menuOpen ? t.nav.close : t.nav.menu}
-              className="grid h-9 w-9 place-items-center rounded-full border border-line bg-white text-ink md:hidden"
-            >
-              {menuOpen ? (
-                <X size={18} aria-hidden="true" />
-              ) : (
-                <Menu size={18} aria-hidden="true" />
-              )}
-            </button>
-          </div>
-        </nav>
-      </header>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="fixed inset-0 z-40 bg-ink/30 backdrop-blur-sm md:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setMenuOpen(false)}
-          >
-            <motion.div
-              id="mobile-menu"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.2 }}
-              className="mx-4 mt-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-line bg-white p-5 shadow-float"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-faint">
-                {t.nav.menu}
-              </p>
-              <ul className="mt-3 space-y-0.5">
-                {NAV_ITEMS.map((item, index) => (
-                  <li key={item.id}>
-                    <Link
-                      href={`/#${item.id}`}
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-baseline gap-3 rounded-xl px-2 py-2.5 text-xl font-semibold tracking-tight text-ink hover:bg-paper"
-                    >
-                      <span className="font-mono text-[10px] text-brand">
-                        0{index + 1}
-                      </span>
-                      {t.nav[item.key]}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
-                <button
-                  type="button"
-                  onClick={toggle}
-                  className="btn btn-secondary px-4 py-2 text-xs"
-                >
-                  {lang === "en" ? "Ganti ke Bahasa Indonesia" : "Switch to English"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMenuOpen(false);
-                    openPalette();
-                  }}
-                  className="btn btn-primary px-4 py-2 text-xs"
-                >
-                  <Search size={14} aria-hidden="true" /> {t.nav.palette}
-                </button>
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
-                {site.socials.map((social) => (
-                  <a
-                    key={social.key}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="chip"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-                <span className="ml-auto inline-flex items-center gap-1 text-[10px] font-medium text-ink-faint">
-                  <Command size={11} aria-hidden="true" />K
+            return (
+              <Link
+                key={item.id}
+                href={pathname === "/" ? `#${item.id}` : `/#${item.id}`}
+                aria-label={label}
+                aria-current={isActive ? "location" : undefined}
+                className={`group relative grid h-10 w-10 place-items-center rounded-xl transition-colors ${
+                  isActive
+                    ? "text-brand-deep"
+                    : "text-ink-soft hover:bg-paper-deep/70 hover:text-ink"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active"
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-xl bg-brand-soft"
+                    transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                  />
+                )}
+                <Icon
+                  size={18}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                  className="relative"
+                />
+                <span className="pointer-events-none absolute left-1/2 top-full mt-2.5 hidden -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg border border-line bg-white px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft opacity-0 shadow-sm transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:block">
+                  {label}
                 </span>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </Link>
+            );
+          })}
+
+          <span aria-hidden="true" className="mx-1 h-6 w-px bg-line" />
+
+          <div
+            className="hidden items-center rounded-xl border border-line bg-paper p-0.5 sm:flex"
+            role="group"
+            aria-label={t.nav.language}
+          >
+            {(["en", "id"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                aria-pressed={lang === code}
+                className={`rounded-lg px-2 py-1 text-[10px] font-bold uppercase tracking-wider transition-colors ${
+                  lang === code
+                    ? "bg-brand-soft text-brand-deep"
+                    : "text-ink-faint hover:text-ink"
+                }`}
+              >
+                {code}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={t.nav.language}
+            className="grid h-10 min-w-9 place-items-center rounded-xl border border-line bg-paper px-2 text-[10px] font-bold uppercase tracking-wider text-ink-soft transition-colors hover:text-ink sm:hidden"
+          >
+            {lang}
+          </button>
+
+          <button
+            type="button"
+            onClick={openPalette}
+            aria-label={t.nav.palette}
+            className="group relative hidden h-10 w-10 place-items-center rounded-xl text-ink-soft transition-colors hover:bg-paper-deep/70 hover:text-brand sm:grid"
+          >
+            <Search size={17} strokeWidth={2} aria-hidden="true" />
+            <span className="pointer-events-none absolute left-1/2 top-full mt-2.5 hidden -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-lg border border-line bg-white px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft opacity-0 shadow-sm transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 sm:block">
+              {t.nav.palette}
+              <span className="ml-1 text-ink-faint">⌘K</span>
+            </span>
+          </button>
+        </motion.nav>
+      </header>
     </>
   );
 }
