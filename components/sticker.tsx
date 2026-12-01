@@ -267,7 +267,7 @@ export default function Sticker() {
     >
       <span className="sticker-face block rounded-[15px] border border-line bg-white p-[6px]">
         <Image
-          src="/pakealmet.webp"
+          src="/stiker.webp"
           alt=""
           width={92}
           height={92}
