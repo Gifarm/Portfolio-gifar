@@ -1,102 +1,67 @@
+import type { IconType } from "react-icons";
 import {
-  SiNextdotjs,
-  SiTypescript,
-  SiTailwindcss,
-  SiLaravel,
-  SiPhp,
-  SiMysql,
   SiFigma,
-  SiReact,
-  SiGit,
-  SiPrisma,
-  SiJavascript,
   SiFramer,
+  SiGit,
+  SiJavascript,
+  SiLaravel,
+  SiMysql,
+  SiNextdotjs,
   SiObsstudio,
-  SiGooglegemini,
+  SiPhp,
+  SiPrisma,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
 } from "react-icons/si";
-import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa6";
 import { FaNode } from "react-icons/fa";
 import { BiLogoPostgresql } from "react-icons/bi";
-import type { IconType } from "react-icons";
-import type { SocialKey } from "@/lib/site";
 
-/** One place to add a new stack logo, reused across the site. */
-export const TECH_ICONS: Record<
-  string,
-  { icon: IconType; label: string; color: string }
-> = {
-  nextjs: { icon: SiNextdotjs, label: "Next.js", color: "#0B1B2B" },
-  typescript: { icon: SiTypescript, label: "TypeScript", color: "#3178C6" },
-  tailwind: { icon: SiTailwindcss, label: "Tailwind CSS", color: "#2E9BB5" },
-  laravel: { icon: SiLaravel, label: "Laravel", color: "#FF2D20" },
-  php: { icon: SiPhp, label: "PHP", color: "#777BB4" },
-  mysql: { icon: SiMysql, label: "MySQL", color: "#4479A1" },
-  figma: { icon: SiFigma, label: "Figma", color: "#F24E1E" },
-  react: { icon: SiReact, label: "React", color: "#0B8FA8" },
-  git: { icon: SiGit, label: "Git", color: "#F05032" },
-  javascript: { icon: SiJavascript, label: "JavaScript", color: "#C79A00" },
-  prisma: { icon: SiPrisma, label: "Prisma", color: "#2D3748" },
-  nodejs: { icon: FaNode, label: "Node.js", color: "#3C873A" },
-  postgresql: { icon: BiLogoPostgresql, label: "PostgreSQL", color: "#336791" },
-  framer: { icon: SiFramer, label: "Framer", color: "#0055FF" },
-  obs: { icon: SiObsstudio, label: "OBS Studio", color: "#302E2C" },
-  gemini: { icon: SiGooglegemini, label: "Google Gemini", color: "#6B5ACD" },
-  canva: { icon: SiFigma, label: "Canva", color: "#00C4CC" },
+const TECH_ICONS: Record<string, { Icon: IconType; color: string }> = {
+  nextjs: { Icon: SiNextdotjs, color: "#0a0a0a" },
+  typescript: { Icon: SiTypescript, color: "#3178c6" },
+  tailwind: { Icon: SiTailwindcss, color: "#0ea5b7" },
+  laravel: { Icon: SiLaravel, color: "#ff2d20" },
+  php: { Icon: SiPhp, color: "#777bb4" },
+  mysql: { Icon: SiMysql, color: "#4479a1" },
+  figma: { Icon: SiFigma, color: "#f24e1e" },
+  react: { Icon: SiReact, color: "#087ea4" },
+  git: { Icon: SiGit, color: "#f05032" },
+  javascript: { Icon: SiJavascript, color: "#c79a00" },
+  prisma: { Icon: SiPrisma, color: "#2d3748" },
+  nodejs: { Icon: FaNode, color: "#4f9a3f" },
+  postgresql: { Icon: BiLogoPostgresql, color: "#336791" },
+  framer: { Icon: SiFramer, color: "#0055ff" },
+  obs: { Icon: SiObsstudio, color: "#302e2c" },
 };
 
-export const SOCIAL_ICONS: Record<SocialKey, IconType> = {
-  instagram: FaInstagram,
-  linkedin: FaLinkedin,
-  github: FaGithub,
-};
-
-export function TechIcon({
-  name,
-  size = 20,
-  showLabel = false,
-  className = "",
-}: {
-  name: string;
-  size?: number;
-  showLabel?: boolean;
-  className?: string;
-}) {
+/** A tiny brand mark for the toolbox — colour only, no chip backgrounds. */
+export function TechIcon({ name, size = 16 }: { name: string; size?: number }) {
   if (name === "canva") {
     return (
-      <span className={`inline-flex items-center gap-2 ${className}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/icons/canva.jpeg"
-          alt="Canva"
-          width={size}
-          height={size}
-          className="rounded-[3px] object-contain"
-        />
-        {showLabel && (
-          <span className="text-xs font-bold uppercase tracking-widest text-ink-soft">
-            Canva
-          </span>
-        )}
-      </span>
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src="/icons/canva.jpeg"
+        alt=""
+        aria-hidden="true"
+        width={size}
+        height={size}
+        className="shrink-0 rounded-[3px] object-contain"
+      />
     );
   }
 
   const entry = TECH_ICONS[name];
   if (!entry) return null;
-  const Icon = entry.icon;
+
+  const Icon = entry.Icon;
 
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <Icon size={size} style={{ color: entry.color }} aria-hidden="true" />
-      {showLabel && (
-        <span className="text-xs font-bold uppercase tracking-widest text-ink-soft">
-          {entry.label}
-        </span>
-      )}
-    </span>
+    <Icon
+      size={size}
+      style={{ color: entry.color }}
+      className="shrink-0"
+      aria-hidden="true"
+    />
   );
-}
-
-export function techLabel(name: string): string {
-  return TECH_ICONS[name]?.label ?? name;
 }

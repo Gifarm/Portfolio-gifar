@@ -1,33 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  /* Canvas & ink */
-  --color-paper: #f8fafc;
-  --color-paper-2: #ffffff;
-  --color-paper-deep: #eef2f7;
-  --color-ink: #0b1b2b;
-  --color-ink-soft: #475569;
-  --color-ink-faint: #64748b;
-  --color-line: #e2e8f0;
-
-  /* Blue — the anchor of the palette */
-  --color-brand: #2563eb;
-  --color-brand-deep: #1d4ed8;
-  --color-brand-soft: #dbeafe;
-  --color-brand-sky: #38bdf8;
-
-  /* Yellow — used sparingly for emphasis */
-  --color-sun: #facc15;
-  --color-sun-deep: #eab308;
-  --color-sun-soft: #fef9c3;
+  /* Monochrome canvas */
+  --color-paper: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #52525b;
+  --color-ink-muted: #71717a;
+  --color-line: #e4e4e7;
+  --color-line-soft: #f4f4f5;
 
   /* Type */
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-
-  /* Geometry */
-  --shadow-card: 0 20px 45px -32px rgb(11 27 43 / 0.35);
-  --shadow-float: 0 32px 70px -40px rgb(11 27 43 / 0.45);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, monospace;
 }
 
 @layer base {
@@ -40,20 +25,25 @@
     background-color: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
     font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: var(--color-sun);
-    color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
   }
 
   h1,
   h2,
   h3,
   h4 {
+    font-weight: 500;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
@@ -62,129 +52,58 @@
   }
 
   section[id] {
-    scroll-margin-top: 6.5rem;
+    scroll-margin-top: 2.5rem;
   }
 
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--color-brand) 65%, white);
-    outline-offset: 3px;
-    border-radius: 0.5rem;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 4px;
+    border-radius: 2px;
   }
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--color-ink) 22%, transparent)
-      transparent;
+    scrollbar-color: #d4d4d8 transparent;
   }
 }
 
 @layer components {
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    border: 1px solid transparent;
-    border-radius: 9999px;
-    padding: 0.8rem 1.35rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-    cursor: pointer;
-    transition:
-      transform 180ms ease,
-      background-color 180ms ease,
-      border-color 180ms ease,
-      color 180ms ease,
-      box-shadow 180ms ease;
+  /* One narrow reading column, mirrored from the reference sites. */
+  .shell {
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
   }
 
-  .btn:hover {
-    transform: translateY(-1px);
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
   }
 
-  .btn:active {
-    transform: translateY(0);
-  }
-
-  .btn-primary {
-    background-color: var(--color-brand);
-    color: #fff;
-    box-shadow: 0 12px 26px -14px rgb(37 99 235 / 0.7);
-  }
-
-  .btn-primary:hover {
-    background-color: var(--color-brand-deep);
-  }
-
-  .btn-secondary {
-    background-color: var(--color-paper-2);
-    color: var(--color-ink);
-    border-color: var(--color-line);
-  }
-
-  .btn-secondary:hover {
-    border-color: color-mix(in srgb, var(--color-brand) 35%, white);
-    background-color: #f8fbff;
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    border: 1px solid var(--color-line);
-    border-radius: 9999px;
-    background-color: var(--color-paper);
-    padding: 0.34rem 0.68rem;
-    font-size: 0.6875rem;
-    font-weight: 600;
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
     line-height: 1.2;
-    color: var(--color-ink-soft);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
   }
 
-  .gradient-text {
-    background-image: linear-gradient(
-      100deg,
-      #1d4ed8 0%,
-      #3b82f6 48%,
-      #ca8a04 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Quiet inline link underline, the way the reference sites do it. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 4px;
+    transition:
+      color 160ms ease,
+      text-decoration-color 160ms ease;
   }
 
-  .gradient-ink {
-    background-image: linear-gradient(
-      100deg,
-      #0b1b2b 0%,
-      #1d4ed8 58%,
-      #ca8a04 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .hero-grid {
-    background-image:
-      linear-gradient(
-        to right,
-        color-mix(in srgb, var(--color-brand) 7%, transparent) 1px,
-        transparent 1px
-      ),
-      linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--color-brand) 7%, transparent) 1px,
-        transparent 1px
-      );
-    background-size: 64px 64px;
-    mask-image: radial-gradient(
-      ellipse 80% 62% at 50% 30%,
-      #000 30%,
-      transparent 78%
-    );
+  .link:hover {
+    text-decoration-color: var(--color-ink);
   }
 
   .skip-link {
@@ -192,11 +111,11 @@
     top: -6rem;
     left: 1rem;
     z-index: 100;
+    border-radius: 4px;
     background-color: var(--color-ink);
-    color: #fff;
-    padding: 0.75rem 1rem;
-    border-radius: 0.75rem;
-    font-weight: 600;
+    color: var(--color-paper);
+    padding: 0.65rem 0.9rem;
+    font-size: 13px;
     transition: top 160ms ease;
   }
 
@@ -211,12 +130,112 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* The one intentionally playful thing: a sticker you can peel and re-stick. */
+  .sticker {
+    transform: rotate(-6deg);
+    transform-origin: center;
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.7, 0.3, 1),
+      opacity 300ms ease;
+    will-change: transform;
+  }
+
+  .sticker-face {
+    box-shadow: 0 14px 26px -16px rgba(10, 10, 10, 0.55);
+    transition: box-shadow 240ms ease;
+  }
+
+  .sticker[data-dragging="true"] {
+    cursor: grabbing;
+    transform: rotate(2deg) scale(1.05);
+    transition-duration: 120ms;
+  }
+
+  .sticker[data-dragging="true"] .sticker-face {
+    box-shadow: 0 28px 40px -18px rgba(10, 10, 10, 0.5);
+  }
+
+  .sticker[data-settling="true"] {
+    animation: sticker-settle 340ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  /* A folded corner appears when you reach for it. */
+  .sticker::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    background: #ececee;
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    border-bottom-left-radius: 8px;
+    box-shadow: -2px 2px 4px rgba(10, 10, 10, 0.12);
+    opacity: 0;
+    transform: scale(0.4);
+    transform-origin: top right;
+    transition:
+      opacity 160ms ease,
+      transform 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+    pointer-events: none;
+  }
+
+  .sticker[data-dragging="true"]::after,
+  .sticker:focus-visible::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sticker:hover {
+      transform: rotate(-4deg) translateY(-2px);
+    }
+
+    .sticker:hover::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
 }
 
-/* Keep the GitHub calendar inside the blue palette */
+@keyframes sticker-settle {
+  0% {
+    transform: rotate(2deg) scale(1.05);
+  }
+  55% {
+    transform: rotate(-7.5deg) scale(0.985);
+  }
+  100% {
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+/* A single, quiet entrance — no scroll choreography. */
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 700ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+}
+
+/* Keep the GitHub calendar in the same monochrome system. */
 .react-activity-calendar {
-  color: var(--color-ink-soft);
-  font-family: var(--font-sans);
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
 }
 
 .react-activity-calendar text {

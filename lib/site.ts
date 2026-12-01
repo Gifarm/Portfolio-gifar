@@ -2,7 +2,7 @@ export const site = {
   name: "Muhammad Gifar",
   shortName: "Gifar",
   initials: "MG",
-  role: "Frontend Developer & UI/UX Designer",
+  role: "Frontend Developer & Interface Designer",
   email: "fargifar2007@gmail.com",
   location: "Banjar, West Java, Indonesia",
   locationShort: "Banjar, ID",
@@ -34,9 +34,8 @@ export type SocialKey = (typeof site.socials)[number]["key"];
 
 export const sectionIds = [
   "home",
-  "about",
-  "skills",
   "work",
+  "about",
   "activity",
   "contact",
 ] as const;

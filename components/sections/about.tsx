@@ -1,113 +1,61 @@
 "use client";
 
-import { Clock3, MapPin, MonitorSmartphone, Sparkles } from "lucide-react";
+import { TechIcon } from "@/components/tech-icon";
 import { useLanguage } from "@/components/language-provider";
-import { Reveal } from "@/components/reveal";
-import { SectionLabel } from "@/components/section-label";
+import { techLabel } from "@/lib/tech";
 
 export default function About() {
   const { t } = useLanguage();
 
-  const facts = [
-    {
-      icon: MapPin,
-      label: t.about.factLocationLabel,
-      value: t.about.factLocationValue,
-      tone: "bg-brand-soft text-brand-deep",
-    },
-    {
-      icon: MonitorSmartphone,
-      label: t.about.factFocusLabel,
-      value: t.about.factFocusValue,
-      tone: "bg-sun-soft text-ink",
-    },
-    {
-      icon: Clock3,
-      label: t.about.factResponseLabel,
-      value: t.about.factResponseValue,
-      tone: "bg-brand-soft text-brand-deep",
-    },
-    {
-      icon: Sparkles,
-      label: t.about.factNowLabel,
-      value: t.about.factNowValue,
-      tone: "bg-paper-deep text-brand",
-    },
-  ];
-
   return (
-    <section id="about" className="border-y border-line bg-paper-2 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-          <Reveal>
-            <SectionLabel>{t.about.kicker}</SectionLabel>
-            <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-4xl lg:text-[2.9rem]">
-              {t.about.title}
-            </h2>
-            <p className="mt-5 text-lg font-medium leading-relaxed text-ink">
-              {t.about.lead}
-            </p>
-            <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-soft">
-              <p>{t.about.p1}</p>
-              <p>{t.about.p2}</p>
-            </div>
-            <p className="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-ink">
-              <span aria-hidden="true" className="h-px w-8 bg-sun" />
-              {t.about.signature}
-            </p>
-          </Reveal>
+    <section id="about" className="shell pt-20 sm:pt-24">
+      <h2 className="label">{t.about.label}</h2>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            {facts.map((fact, index) => {
-              const Icon = fact.icon;
-              return (
-                <Reveal key={fact.label} delay={index * 0.06}>
-                  <div className="h-full rounded-2xl border border-line bg-paper p-5 transition-colors hover:border-brand/25">
-                    <span
-                      className={`grid h-9 w-9 place-items-center rounded-xl ${fact.tone}`}
+      <div className="mt-5 max-w-[34rem] space-y-4 text-[15px] leading-[1.7] text-ink-soft">
+        <p>{t.about.p1}</p>
+        <p>{t.about.p2}</p>
+      </div>
+
+      <dl className="mt-8 max-w-[34rem] border-t border-line-soft">
+        {t.about.facts.map((fact) => (
+          <div
+            key={fact.label}
+            className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-line-soft py-2.5 text-[13px]"
+          >
+            <dt className="text-ink-muted">{fact.label}</dt>
+            <dd className="text-ink-soft">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-10 max-w-[34rem]">
+        <h3 className="label">{t.about.toolboxLabel}</h3>
+        <dl className="mt-4 border-t border-line-soft text-[13px]">
+          {t.about.groups.map((group) => (
+            <div
+              key={group.label}
+              className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-line-soft py-3"
+            >
+              <dt className="pt-[2px] text-ink-muted">{group.label}</dt>
+              <dd>
+                <ul className="flex flex-wrap gap-x-5 gap-y-2.5">
+                  {group.techs.map((tech) => (
+                    <li
+                      key={tech}
+                      className="inline-flex items-center gap-1.5 text-ink-soft"
                     >
-                      <Icon size={16} aria-hidden="true" />
-                    </span>
-                    <p className="mt-4 font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-ink-faint">
-                      {fact.label}
-                    </p>
-                    <p className="mt-1 text-sm font-semibold leading-snug text-ink">
-                      {fact.value}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-
-        <Reveal delay={0.05}>
-          <div className="mt-16 border-t border-line pt-10">
-            <h3 className="text-sm font-semibold text-ink">{t.about.journeyTitle}</h3>
-            <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {t.about.journey.map((entry, index) => {
-                const latest = index === t.about.journey.length - 1;
-                return (
-                  <li key={entry.year} className="relative border-t border-line pt-5">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full ${
-                        latest ? "bg-sun" : "bg-brand"
-                      }`}
-                    />
-                    <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-brand">
-                      {entry.year}
-                    </p>
-                    <p className="mt-2 text-sm font-semibold text-ink">{entry.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-                      {entry.text}
-                    </p>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </Reveal>
+                      <TechIcon name={tech} />
+                      <span>{techLabel(tech)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-6 text-[12px] leading-relaxed text-ink-muted">
+          {t.about.note}
+        </p>
       </div>
     </section>
   );

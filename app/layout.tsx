@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import "react-github-calendar/tooltips.css";
-import CommandPalette from "@/components/command-palette";
 import { LanguageProvider } from "@/components/language-provider";
-import Navbar from "@/components/navbar";
+import SiteHeader from "@/components/site-header";
 import Footer from "@/components/sections/footer";
 import { SkipLink } from "@/components/skip-link";
 import { site } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -22,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 const description =
-  "Portfolio of Muhammad Gifar, a frontend developer and UI/UX designer from Banjar, West Java — building warm, fast, and human web interfaces with Next.js and Laravel.";
+  "Portfolio of Muhammad Gifar, a frontend developer and interface designer from Banjar, West Java — building calm, considered web interfaces with Next.js and Laravel.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -39,6 +38,7 @@ export const metadata: Metadata = {
     "Muhammad Gifar",
     "Gifar",
     "frontend developer",
+    "interface designer",
     "UI/UX designer",
     "web developer Indonesia",
     "Next.js developer",
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f8fafc",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -108,6 +108,7 @@ const jsonLd = {
   sameAs: site.socials.map((social) => social.href),
   knowsAbout: [
     "Frontend Development",
+    "Interface Design",
     "UI/UX Design",
     "Next.js",
     "React",
@@ -127,17 +128,23 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body
+        id="top"
+        className="flex min-h-full flex-col bg-paper text-ink"
+      >
         <LanguageProvider>
           <SkipLink />
-          <Navbar />
-          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+          <SiteHeader />
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex-1 focus:outline-none"
+          >
             {children}
           </main>
           <Footer />
-          <CommandPalette />
         </LanguageProvider>
         <script
           type="application/ld+json"

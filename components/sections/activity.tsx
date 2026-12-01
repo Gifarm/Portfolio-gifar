@@ -3,9 +3,6 @@
 import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
-import { Reveal } from "@/components/reveal";
-import { SectionLabel } from "@/components/section-label";
-import { SOCIAL_ICONS } from "@/components/tech-icon";
 import { site } from "@/lib/site";
 
 const GitHubCalendar = dynamic(
@@ -13,9 +10,8 @@ const GitHubCalendar = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-40 items-center justify-center rounded-2xl border border-line bg-paper-deep/40">
-        <span className="inline-flex items-center gap-2 text-sm font-medium text-ink-faint">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-brand" />
+      <div className="flex h-[6.5rem] w-full items-center bg-line-soft/50 px-3">
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
           GitHub
         </span>
       </div>
@@ -23,71 +19,57 @@ const GitHubCalendar = dynamic(
   },
 );
 
-const LIGHT_THEME = ["#eef2f7", "#dbeafe", "#93c5fd", "#3b82f6", "#1d4ed8"];
+const MONO_THEME = ["#f4f4f5", "#e4e4e7", "#d4d4d8", "#a1a1aa", "#3f3f46"];
 
 export default function Activity() {
   const { t } = useLanguage();
-  const GithubIcon = SOCIAL_ICONS.github;
+  const github = site.socials.find((social) => social.key === "github")?.href;
 
   return (
-    <section id="activity" className="py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <Reveal className="max-w-2xl">
-            <SectionLabel>{t.activity.kicker}</SectionLabel>
-            <h2 className="mt-4 text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-4xl lg:text-[2.9rem]">
-              {t.activity.title}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
-              {t.activity.lead}
-            </p>
-          </Reveal>
+    <section id="activity" className="shell pt-20 sm:pt-24">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="label">{t.activity.label}</h2>
+        {github && (
+          <a
+            href={github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-1 text-[12px] text-ink-muted transition-colors duration-150 hover:text-ink"
+          >
+            {t.activity.profile}
+            <ArrowUpRight
+              size={12}
+              strokeWidth={1.75}
+              className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </a>
+        )}
+      </div>
 
-          <Reveal delay={0.08}>
-            <a
-              href={site.socials.find((social) => social.key === "github")?.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary px-4 py-2.5 text-xs"
-            >
-              <GithubIcon size={15} aria-hidden="true" />
-              {t.activity.profile}
-              <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
-          </Reveal>
-        </div>
+      <p className="mt-4 max-w-[32rem] text-[13px] leading-relaxed text-ink-soft">
+        {t.activity.description}
+      </p>
 
-        <Reveal delay={0.1}>
-          <div className="mt-10 rounded-2xl border border-line bg-white p-5 shadow-card sm:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
-              <p className="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink-soft">
-                <GithubIcon size={14} aria-hidden="true" />
-                github.com/{site.githubUsername}
-              </p>
-              <p className="text-sm text-ink-faint">{t.activity.leadShort}</p>
-            </div>
-            <div className="no-scrollbar mt-5 overflow-x-auto pb-2">
-              <GitHubCalendar
-                username={site.githubUsername}
-                colorScheme="light"
-                theme={{ light: LIGHT_THEME }}
-                errorMessage={t.activity.error}
-                blockSize={13}
-                blockMargin={4}
-                blockRadius={3}
-                fontSize={13}
-                showWeekdayLabels={["mon", "wed", "fri"]}
-                labels={{
-                  totalCount: t.activity.totalCount,
-                  legend: {
-                    less: t.activity.less,
-                    more: t.activity.more,
-                  },
-                }}
-              />
-            </div>
-          </div>
-        </Reveal>
+      <div className="no-scrollbar mt-5 -mx-6 overflow-x-auto px-6 pb-1 sm:mx-0 sm:px-0">
+        <GitHubCalendar
+          username={site.githubUsername}
+          colorScheme="light"
+          theme={{ light: MONO_THEME }}
+          errorMessage={t.activity.error}
+          blockSize={9}
+          blockMargin={2}
+          blockRadius={2}
+          fontSize={10}
+          showWeekdayLabels={false}
+          labels={{
+            totalCount: t.activity.totalCount,
+            legend: {
+              less: t.activity.less,
+              more: t.activity.more,
+            },
+          }}
+        />
       </div>
     </section>
   );
